@@ -1,0 +1,93 @@
+# Pages CMS (https://pagescms.org) reads this file to build a friendly editor
+# for the site. Sign in at app.pagescms.org with GitHub and open this repository.
+media:
+  input: media
+  output: media
+  extensions: [jpg, jpeg, png, webp, gif, pdf]
+
+content:
+  - name: artworks
+    label: Paintings
+    type: file
+    path: content/artworks.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: "Web address name (optional, e.g. tide-study)", type: string }
+      - { name: image, label: Painting image, type: image, required: true }
+      - { name: alt, label: "Describe the image (for screen readers)", type: string }
+      - { name: year, label: Year, type: number }
+      - { name: medium, label: Medium, type: string }
+      - { name: size, label: Size, type: string }
+      - { name: featured, label: "Feature on the front wall (pick up to 3)", type: boolean }
+      - { name: story, label: "Process story (shown on the process page)", type: text }
+      - { name: instagram, label: "Instagram post link (optional)", type: string }
+      - { name: hidden, label: Hide from the site, type: boolean }
+      - name: process
+        label: "Process images (leave empty for no process button)"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: caption, label: "Caption (e.g. Thumbnail sketch)", type: string }
+          - { name: note, label: "Short note (optional)", type: string }
+
+  - name: products
+    label: Shop
+    type: file
+    path: content/products.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: "Web address name (optional)", type: string }
+      - name: kind
+        label: Kind
+        type: select
+        options:
+          values: [Calendar, Coloring pages, Art prints, Stickers, Planner, Other]
+      - { name: details, label: "Short details (e.g. 13 pages · US Letter)", type: string }
+      - { name: description, label: Description, type: text }
+      - name: file
+        label: The PDF people download
+        type: file
+        options:
+          input: downloads
+          output: downloads
+          extensions: [pdf, zip]
+      - name: previews
+        label: "Preview pages (watermarked automatically on the site)"
+        type: image
+        list: true
+      - { name: hidden, label: Hide from the shop, type: boolean }
+
+  - name: site
+    label: About & settings
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: name, label: Your name, type: string }
+      - { name: tagline, label: Tagline under your name, type: string }
+      - { name: about, label: About text, type: text }
+      - { name: aboutPhoto, label: About photo, type: image }
+      - { name: aboutPhotoAlt, label: Describe the about photo, type: string }
+      - { name: instagram, label: Instagram profile link, type: string }
+      - { name: instagramHandle, label: "Instagram handle (e.g. @aliciaxin.art)", type: string }
+      - { name: email, label: Contact email, type: string }
+      - { name: license, label: Footer note about downloads, type: string }
+      - name: payment
+        label: Pay what you wish
+        type: object
+        fields:
+          - { name: url, label: "Payment link (Stripe Payment Link, Ko-fi or PayPal.me, starts with https://)", type: string }
+          - { name: provider, label: "Name shown to visitors (Stripe, Ko-fi, PayPal)", type: string }
+          - { name: buttonLabel, label: Button text, type: string }
+
+  # The whole look of the site (colours, fonts, spacing, gallery layout, pop-up).
+  # Paste a look from the Design Playground here and press Save.
+  - name: design
+    label: My design (the look of the site)
+    type: file
+    path: design.css

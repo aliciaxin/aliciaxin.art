@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alicia Xin · Paintings and printables</title>
+<meta name="claude:search" content="An artist's portfolio website with a gallery of watercolor and gouache paintings, a behind-the-scenes process view for each piece, and a small shop of free printable PDFs: a calendar, coloring pages and art prints. Visitors download for free and may pay what they wish. White gallery walls, an elegant serif and quiet motion.">
+<meta name="description" content="Paintings by Alicia Xin, with process sketches and free printable calendars, coloring pages and art prints. Pay what you wish.">
+<meta property="og:title" content="Alicia Xin · Paintings and printables">
+<meta property="og:description" content="Paintings, process work, and free printables. Pay what you wish.">
+<meta property="og:image" content="https://aliciaxin.art/media/art/persimmons-at-dusk.jpg">
+<meta property="og:url" content="https://aliciaxin.art/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aliciaxin.art/">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<!-- design.css: every colour, font, size and layout choice, in one file you can edit -->
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="top" id="top">
+  <a class="mark" href="#" data-home>Alicia Xin</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Alicia Xin</h1>
+      <p class="lede" data-bind="tagline">Paintings of fruit, tides and quiet rooms, plus free printables to take home.</p>
+    </div>
+    <div class="wall" id="wall" aria-label="Featured paintings"></div>
+  </section>
+
+  <section class="band" id="work" aria-labelledby="work-title">
+    <div class="band-head">
+      <h2 id="work-title">Work</h2>
+      <p class="hint"><span class="hint-hover">Hover a painting to see how it was made.</span><span class="hint-touch">Tap “Process” on a painting to see how it was made.</span></p>
+    </div>
+    <div class="gallery" id="gallery"><p class="loading">Hanging the paintings…</p></div>
+  </section>
+
+  <section class="band shop-band" id="shop" aria-labelledby="shop-title">
+    <div class="band-head">
+      <h2 id="shop-title">Shop</h2>
+      <p class="hint">Every download is free. If you'd like to, you can pay what you wish.</p>
+    </div>
+    <div class="products" id="products"><p class="loading">Setting out the printables…</p></div>
+  </section>
+
+  <section class="band about" id="about" aria-labelledby="about-title">
+    <figure class="about-art"><img id="about-img" alt="" loading="lazy"></figure>
+    <div class="about-text">
+      <h2 id="about-title">About</h2>
+      <p data-bind="about"></p>
+      <p class="about-links">
+        <a class="btn btn-ghost" id="ig-link" href="https://www.instagram.com/" rel="noopener">Follow on Instagram <span id="ig-handle"></span></a>
+        <a class="text-link" id="mail-link" href="mailto:hello@aliciaxin.art"></a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© <span id="year">2026</span> Alicia Xin. All artwork is the artist's own.</p>
+  <p class="muted" data-bind="license"></p>
+</footer>
+
+<!-- Artwork lightbox -->
+<div class="sheet lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <button class="close" data-close aria-label="Close">×</button>
+  <figure class="lb-fig"><img id="lb-img" alt=""></figure>
+  <div class="lb-cap">
+    <h2 id="lb-title"></h2>
+    <p id="lb-meta" class="muted"></p>
+    <div class="lb-actions" id="lb-actions"></div>
+  </div>
+</div>
+
+<!-- Process view -->
+<div class="sheet process" id="process" role="dialog" aria-modal="true" aria-labelledby="pr-title" hidden>
+  <div class="sheet-bar"><button class="back" data-close>← Back to the work</button></div>
+  <div class="pr-grid">
+    <aside class="pr-side">
+      <p class="eyebrow">Process</p>
+      <h2 id="pr-title"></h2>
+      <p id="pr-meta" class="muted"></p>
+      <p id="pr-story" class="story"></p>
+      <ol class="pr-index" id="pr-index"></ol>
+    </aside>
+    <div class="pr-steps" id="pr-steps"></div>
+  </div>
+</div>
+
+<!-- Product view -->
+<div class="sheet product" id="product" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden>
+  <div class="sheet-bar"><button class="back" data-close>← Back to the shop</button></div>
+  <div class="pd-grid">
+    <div class="pd-pages">
+      <div class="pager" id="pd-pager" tabindex="0" aria-label="Watermarked preview pages"></div>
+      <div class="pager-nav">
+        <button class="round" id="pd-prev" aria-label="Previous page">‹</button>
+        <span id="pd-count" class="muted"></span>
+        <button class="round" id="pd-next" aria-label="Next page">›</button>
+      </div>
+    </div>
+    <div class="pd-info">
+      <p class="eyebrow" id="pd-kind"></p>
+      <h2 id="pd-title"></h2>
+      <p id="pd-desc"></p>
+      <p id="pd-details" class="muted"></p>
+      <button class="btn btn-solid" id="pd-download">Download free</button>
+      <p class="fine">Previews are watermarked. Your download is the clean, full-resolution file.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Pay what you wish -->
+<div class="modal-wrap" id="pwyw" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+    <button class="close" data-pw-close aria-label="Close">×</button>
+    <div class="pw-ask" id="pw-ask">
+      <img class="pw-thumb" id="pw-thumb" alt="">
+      <h2 id="pw-title">It's yours, for free</h2>
+      <p><strong id="pw-name"></strong> is free to download. If it brings you a little joy, you're welcome to pay whatever feels right. It helps me keep painting. And if now's not the time, that's completely fine. I'm just glad it's going home with you.</p>
+      <div class="pw-buttons">
+        <a class="btn btn-solid" id="pw-pay" href="#" target="_blank" rel="noopener">Pay what you wish</a>
+        <button class="btn btn-ghost" id="pw-free">No thanks, just download</button>
+      </div>
+      <p class="fine" id="pw-fine">Payments are handled securely by Stripe in a new tab. Your download starts either way.</p>
+    </div>
+    <div class="pw-done" id="pw-done" hidden tabindex="-1">
+      <h2 id="pw-done-title">Your download is on its way</h2>
+      <p id="pw-done-text">Enjoy it. Print it, color it, pin it up.</p>
+      <p class="pw-note" id="pw-note" hidden></p>
+      <div class="pw-buttons">
+        <button class="btn btn-ghost" id="pw-again">Download again</button>
+        <button class="btn btn-solid" data-pw-close>Back to the shop</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="loading">This site needs JavaScript to show the gallery and shop.</p></noscript>
+<script src="assets/site.js"></script>
+</body>
+</html>

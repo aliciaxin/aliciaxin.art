@@ -1,0 +1,49 @@
+[
+  {
+    "title": "2027 Calendar",
+    "slug": "calendar-2027",
+    "kind": "Calendar",
+    "details": "13 pages · US Letter · print at home",
+    "description": "A year of small paintings, one for every month, with roomy date boxes for birthdays and plans. Print it on heavy matte paper and clip it to the wall.",
+    "file": "downloads/aliciaxin-calendar-2027.pdf",
+    "previews": [
+      "media/products/calendar-2027-p1.jpg",
+      "media/products/calendar-2027-p2.jpg",
+      "media/products/calendar-2027-p5.jpg",
+      "media/products/calendar-2027-p8.jpg"
+    ],
+    "suggested": "$5",
+    "hidden": false
+  },
+  {
+    "title": "Garden Coloring Pages",
+    "slug": "coloring-garden",
+    "kind": "Coloring pages",
+    "details": "5 pages · US Letter · line art",
+    "description": "Flowers, ferns, persimmons and tide pools drawn as clean outlines, ready for pencils, markers or watercolor. Made for slow evenings and small hands alike.",
+    "file": "downloads/aliciaxin-coloring-garden.pdf",
+    "previews": [
+      "media/products/coloring-garden-p1.jpg",
+      "media/products/coloring-garden-p2.jpg",
+      "media/products/coloring-garden-p3.jpg",
+      "media/products/coloring-garden-p4.jpg"
+    ],
+    "suggested": "$3",
+    "hidden": false
+  },
+  {
+    "title": "Art Print Set No. 1",
+    "slug": "prints-set-1",
+    "kind": "Art prints",
+    "details": "3 prints · 8 × 10 in · high resolution",
+    "description": "Persimmons at Dusk, Tide Study and Plum Branch, sized to drop straight into a standard 8 × 10 frame.",
+    "file": "downloads/aliciaxin-art-prints-set-1.pdf",
+    "previews": [
+      "media/products/prints-set-1-p1.jpg",
+      "media/products/prints-set-1-p2.jpg",
+      "media/products/prints-set-1-p3.jpg"
+    ],
+    "suggested": "$5",
+    "hidden": false
+  }
+]

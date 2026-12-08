@@ -1,0 +1,16 @@
+{
+  "name": "Alicia Xin",
+  "tagline": "Paintings of fruit, tides and quiet rooms, plus free printables to take home.",
+  "about": "I'm Alicia, a painter working mostly in watercolor and gouache. I paint small things I see every day: fruit on the counter, the shoreline, flowers after dark. Everything in the shop is free to download. If something brings you a little joy and you'd like to support more of it, you can chip in whatever feels right.",
+  "aboutPhoto": "media/art/fern-light.jpg",
+  "instagram": "https://www.instagram.com/",
+  "instagramHandle": "",
+  "email": "hello@aliciaxin.art",
+  "payment": {
+    "url": "",
+    "provider": "Stripe",
+    "buttonLabel": "Pay what you wish"
+  },
+  "license": "Downloads are for personal use. Please don't resell or redistribute them.",
+  "aboutPhotoAlt": "Fern Light, a watercolor of pale green fern fronds"
+}

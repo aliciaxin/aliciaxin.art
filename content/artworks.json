@@ -1,0 +1,197 @@
+[
+  {
+    "title": "Persimmons at Dusk",
+    "slug": "persimmons-at-dusk",
+    "year": 2026,
+    "medium": "Watercolor on cotton paper",
+    "size": "30 × 40 cm",
+    "image": "media/art/persimmons-at-dusk.jpg",
+    "alt": "Three orange persimmons on a pale table, soft shadows to the right",
+    "featured": true,
+    "story": "I bought these from the corner market in late October and painted them before they could be eaten. The colour study was about how warm the shadows could go before they turned muddy.",
+    "instagram": "",
+    "process": [
+      {
+        "image": "media/process/persimmons-at-dusk-study.jpg",
+        "caption": "Colour study"
+      },
+      {
+        "image": "media/process/persimmons-at-dusk-sketch.jpg",
+        "caption": "Composition sketch"
+      },
+      {
+        "image": "media/process/persimmons-at-dusk-wip.jpg",
+        "caption": "Work in progress"
+      }
+    ]
+  },
+  {
+    "title": "June Hillside",
+    "slug": "june-hillside",
+    "year": 2026,
+    "medium": "Gouache on paper",
+    "size": "24 × 32 cm",
+    "image": "media/art/june-hillside.jpg",
+    "alt": "Layered green hills fading into a peach sky with an orange sun",
+    "featured": true,
+    "story": "A walk at golden hour, layered from the palest ridge forward. Each wash had to dry fully before the next, so this one took most of a weekend.",
+    "instagram": "",
+    "process": [
+      {
+        "image": "media/process/june-hillside-study.jpg",
+        "caption": "Colour study"
+      },
+      {
+        "image": "media/process/june-hillside-sketch.jpg",
+        "caption": "Composition sketch"
+      },
+      {
+        "image": "media/process/june-hillside-wip.jpg",
+        "caption": "Work in progress"
+      }
+    ]
+  },
+  {
+    "title": "Night Garden",
+    "slug": "night-garden",
+    "year": 2026,
+    "medium": "Gouache on toned paper",
+    "size": "30 × 30 cm",
+    "image": "media/art/night-garden.jpg",
+    "alt": "Pastel flowers on thin stems under a pale moon on a navy ground",
+    "featured": true,
+    "story": "Painted from memory after an evening walk. Gouache lets the pale petals sit on top of the dark ground instead of sinking in.",
+    "instagram": "",
+    "process": [
+      {
+        "image": "media/process/night-garden-study.jpg",
+        "caption": "Colour study"
+      },
+      {
+        "image": "media/process/night-garden-sketch.jpg",
+        "caption": "Composition sketch"
+      },
+      {
+        "image": "media/process/night-garden-wip.jpg",
+        "caption": "Work in progress"
+      }
+    ]
+  },
+  {
+    "title": "Tide Study",
+    "slug": "tide-study",
+    "year": 2025,
+    "medium": "Watercolor and ink",
+    "size": "28 × 28 cm",
+    "image": "media/art/tide-study.jpg",
+    "alt": "Bands of blue water deepening toward the bottom of the page",
+    "featured": false,
+    "story": "An exercise in restraint: one blue, mixed six ways. The sketch is mostly about where the horizon sits.",
+    "instagram": "",
+    "process": [
+      {
+        "image": "media/process/tide-study-study.jpg",
+        "caption": "Colour study"
+      },
+      {
+        "image": "media/process/tide-study-sketch.jpg",
+        "caption": "Composition sketch"
+      },
+      {
+        "image": "media/process/tide-study-wip.jpg",
+        "caption": "Work in progress"
+      }
+    ]
+  },
+  {
+    "title": "Quiet Room",
+    "slug": "quiet-room",
+    "year": 2026,
+    "medium": "Acrylic on panel",
+    "size": "40 × 50 cm",
+    "image": "media/art/quiet-room.jpg",
+    "alt": "Three stacked colour fields in red, ochre and slate",
+    "featured": false,
+    "story": "Three bands of colour for a room I like to sit in. The study tried a cooler bottom band before I settled on slate.",
+    "instagram": "",
+    "process": [
+      {
+        "image": "media/process/quiet-room-study.jpg",
+        "caption": "Colour study"
+      },
+      {
+        "image": "media/process/quiet-room-sketch.jpg",
+        "caption": "Composition sketch"
+      },
+      {
+        "image": "media/process/quiet-room-wip.jpg",
+        "caption": "Work in progress"
+      }
+    ]
+  },
+  {
+    "title": "Fern Light",
+    "slug": "fern-light",
+    "year": 2025,
+    "medium": "Watercolor on paper",
+    "size": "21 × 30 cm",
+    "image": "media/art/fern-light.jpg",
+    "alt": "Pale green fern fronds rising from the bottom of the page",
+    "featured": false,
+    "story": "",
+    "instagram": "",
+    "process": []
+  },
+  {
+    "title": "Lemons on Blue",
+    "slug": "lemons-on-blue",
+    "year": 2026,
+    "medium": "Watercolor on cotton paper",
+    "size": "25 × 30 cm",
+    "image": "media/art/lemons-on-blue.jpg",
+    "alt": "Four lemons on a cobalt blue plate on a sand-coloured table",
+    "featured": false,
+    "story": "A still life about the yellow against one particular plate. The work-in-progress shows the plate laid in before anything else.",
+    "instagram": "",
+    "process": [
+      {
+        "image": "media/process/lemons-on-blue-study.jpg",
+        "caption": "Colour study"
+      },
+      {
+        "image": "media/process/lemons-on-blue-sketch.jpg",
+        "caption": "Composition sketch"
+      },
+      {
+        "image": "media/process/lemons-on-blue-wip.jpg",
+        "caption": "Work in progress"
+      }
+    ]
+  },
+  {
+    "title": "Plum Branch",
+    "slug": "plum-branch",
+    "year": 2025,
+    "medium": "Ink and watercolor",
+    "size": "30 × 20 cm",
+    "image": "media/art/plum-branch.jpg",
+    "alt": "A dark plum branch crossing the page with pink blossoms",
+    "featured": false,
+    "story": "",
+    "instagram": "",
+    "process": []
+  },
+  {
+    "title": "Field Notes",
+    "slug": "field-notes",
+    "year": 2025,
+    "medium": "Mixed media",
+    "size": "20 × 25 cm",
+    "image": "media/art/field-notes.jpg",
+    "alt": "Loose circles and rectangles in red, blue, ochre, green and violet",
+    "featured": false,
+    "story": "",
+    "instagram": "",
+    "process": []
+  }
+]
