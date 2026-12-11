@@ -2,6 +2,8 @@
 
 Your site is a plain static website: no build step, no server, no database. Everything you see on it comes from three small files in `content/`, plus the images in `media/` and the PDFs in `downloads/`. You edit those through a friendly editor (Pages CMS), and the site updates by itself a minute later.
 
+> **Shop-first version.** The site now shows only the shop and About. The gallery and process views were removed; the full design is saved at commit `dbd266a` (and in the project's saved zip). `content/artworks.json` and `media/art/` are kept so it's easy to bring the gallery back.
+
 ## How it fits together
 
 | What | Where it lives |

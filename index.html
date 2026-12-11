@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alicia Xin · Paintings and printables</title>
-<meta name="claude:search" content="An artist's portfolio website with a gallery of watercolor and gouache paintings, a behind-the-scenes process view for each piece, and a small shop of free printable PDFs: a calendar, coloring pages and art prints. Visitors download for free and may pay what they wish. White gallery walls, an elegant serif and quiet motion.">
-<meta name="description" content="Paintings by Alicia Xin, with process sketches and free printable calendars, coloring pages and art prints. Pay what you wish.">
-<meta property="og:title" content="Alicia Xin · Paintings and printables">
-<meta property="og:description" content="Paintings, process work, and free printables. Pay what you wish.">
+<title>Alicia Xin · Free printables</title>
+<meta name="claude:search" content="A simple shop of free printable PDFs by the painter Alicia Xin: a calendar, coloring pages and art prints. Visitors download for free and may pay what they wish. White walls, an elegant serif and quiet motion.">
+<meta name="description" content="Free printable calendars, coloring pages and art prints by Alicia Xin. Download free, pay what you wish.">
+<meta property="og:title" content="Alicia Xin · Free printables">
+<meta property="og:description" content="Free printables by Alicia Xin. Pay what you wish.">
 <meta property="og:image" content="https://aliciaxin.art/media/art/persimmons-at-dusk.jpg">
 <meta property="og:url" content="https://aliciaxin.art/">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,31 +22,21 @@
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
+<a class="skip" href="#shop">Skip to the shop</a>
 <header class="top" id="top">
   <a class="mark" href="#" data-home>Alicia Xin</a>
   <nav aria-label="Main">
-    <a href="#work">Work</a>
     <a href="#shop">Shop</a>
     <a href="#about">About</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero-simple" aria-labelledby="hero-title">
     <div class="hero-text">
       <h1 id="hero-title">Alicia Xin</h1>
-      <p class="lede" data-bind="tagline">Paintings of fruit, tides and quiet rooms, plus free printables to take home.</p>
+      <p class="lede" data-bind="tagline">Free printable calendars, coloring pages and art prints. Download free, pay what you wish.</p>
     </div>
-    <div class="wall" id="wall" aria-label="Featured paintings"></div>
-  </section>
-
-  <section class="band" id="work" aria-labelledby="work-title">
-    <div class="band-head">
-      <h2 id="work-title">Work</h2>
-      <p class="hint"><span class="hint-hover">Hover a painting to see how it was made.</span><span class="hint-touch">Tap “Process” on a painting to see how it was made.</span></p>
-    </div>
-    <div class="gallery" id="gallery"><p class="loading">Hanging the paintings…</p></div>
   </section>
 
   <section class="band shop-band" id="shop" aria-labelledby="shop-title">
@@ -74,32 +64,6 @@
   <p>© <span id="year">2026</span> Alicia Xin. All artwork is the artist's own.</p>
   <p class="muted" data-bind="license"></p>
 </footer>
-
-<!-- Artwork lightbox -->
-<div class="sheet lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
-  <button class="close" data-close aria-label="Close">×</button>
-  <figure class="lb-fig"><img id="lb-img" alt=""></figure>
-  <div class="lb-cap">
-    <h2 id="lb-title"></h2>
-    <p id="lb-meta" class="muted"></p>
-    <div class="lb-actions" id="lb-actions"></div>
-  </div>
-</div>
-
-<!-- Process view -->
-<div class="sheet process" id="process" role="dialog" aria-modal="true" aria-labelledby="pr-title" hidden>
-  <div class="sheet-bar"><button class="back" data-close>← Back to the work</button></div>
-  <div class="pr-grid">
-    <aside class="pr-side">
-      <p class="eyebrow">Process</p>
-      <h2 id="pr-title"></h2>
-      <p id="pr-meta" class="muted"></p>
-      <p id="pr-story" class="story"></p>
-      <ol class="pr-index" id="pr-index"></ol>
-    </aside>
-    <div class="pr-steps" id="pr-steps"></div>
-  </div>
-</div>
 
 <!-- Product view -->
 <div class="sheet product" id="product" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden>
@@ -151,7 +115,7 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<noscript><p class="loading">This site needs JavaScript to show the gallery and shop.</p></noscript>
+<noscript><p class="loading">This site needs JavaScript to show the shop.</p></noscript>
 <script src="assets/site.js"></script>
 </body>
 </html>

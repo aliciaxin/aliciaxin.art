@@ -1,4 +1,4 @@
-/* aliciaxin.art — everything on the page is built from the three files in /content. */
+/* aliciaxin.art — the page is built from content/site.json and content/products.json. */
 {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,15 +30,8 @@ function applyDesign() {
 }
 applyDesign();
 window.siteDesign = { apply: applyDesign };
-// each painting's shape, for the "rows" and "single" layouts
-function noteShape(img) {
-  const set = () => { if (img.naturalWidth) img.closest('figure').style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(3)); };
-  if (img.complete) set(); else img.addEventListener('load', set, { once: true });
-}
 
-const state = { site: {}, art: [], products: [], open: null, opener: null, pageIdx: 0, current: null, pushed: false };
-
-const ICON_PROC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 7.5l3 3"/></svg>';
+const state = { site: {}, products: [], open: null, opener: null, pageIdx: 0, current: null, pushed: false };
 
 // ---------- downloads: real browser download, or the Claude preview's save capability ----------
 let claudeDownloads = null, claudeWait = null;
@@ -115,57 +108,12 @@ async function getJSON(path) {
   return r.json();
 }
 
-function normalizeArt(list) {
-  return (Array.isArray(list) ? list : []).filter(a => a && a.image && a.hidden !== true).map(a => ({
-    ...a,
-    slug: a.slug ? slugify(a.slug) : slugify(a.title),
-    process: (Array.isArray(a.process) ? a.process : []).filter(p => p && (p.image || typeof p === 'string')).map(p => typeof p === 'string' ? { image: p, caption: '' } : p),
-  }));
-}
 function normalizeProducts(list) {
   return (Array.isArray(list) ? list : []).filter(p => p && p.title && p.available !== false && p.hidden !== true).map(p => ({
     ...p,
     slug: p.slug ? slugify(p.slug) : slugify(p.title),
     previews: (Array.isArray(p.previews) ? p.previews : []).map(v => typeof v === 'string' ? v : v && v.image).filter(Boolean),
   }));
-}
-
-function meta(a) { return [a.medium, a.size, a.year].filter(Boolean).map(esc).join(' · '); }
-
-function renderWall() {
-  const feat = state.art.filter(a => a.featured).slice(0, 3);
-  const list = feat.length ? feat : state.art.slice(0, 3);
-  const HF = [1, .8, .9];
-  $('#wall').innerHTML = list.map((a, i) => `
-    <figure class="reveal" style="--hf:${HF[i]}">
-      <button data-art="${esc(a.slug)}" aria-label="View ${esc(a.title)}"><img src="${esc(safe(a.image))}" alt="${esc(a.alt || a.title)}" fetchpriority="high"></button>
-      <figcaption class="label"><i>${esc(a.title)}</i>${esc([a.medium, a.year].filter(Boolean).join(', '))}</figcaption>
-    </figure>`).join('');
-  // size each painting by its real proportions so heights step 100% / 80% / 90%
-  const figs = [...document.querySelectorAll('#wall figure')];
-  const fit = () => {
-    let sum = 0;
-    figs.forEach((f, i) => { const im = f.querySelector('img'); const ar = im.naturalWidth ? im.naturalWidth / im.naturalHeight : 1; f.style.setProperty('--g', (ar * HF[i]).toFixed(3)); sum += ar * HF[i]; });
-    $('#wall').style.setProperty('--sum', sum.toFixed(3));
-  };
-  figs.forEach(f => { const im = f.querySelector('img'); if (!im.complete) im.addEventListener('load', fit, { once: true }); });
-  fit();
-}
-
-function renderGallery() {
-  if (!state.art.length) { $('#gallery').innerHTML = '<p class="loading">New paintings are on their way.</p>'; return; }
-  $('#gallery').innerHTML = state.art.map(a => {
-    const has = a.process.length > 0;
-    return `<figure class="card reveal${has ? ' has-proc' : ''}" id="card-${esc(a.slug)}">
-      <div class="frame">
-        <button class="open" data-art="${esc(a.slug)}" aria-label="View ${esc(a.title)} larger"><img class="pending" src="${esc(safe(a.image))}" alt="${esc(a.alt || a.title)}" loading="lazy" decoding="async" onload="this.classList.remove('pending')"></button>
-        ${has ? `<button class="proc" data-proc="${esc(a.slug)}" aria-label="See the process behind ${esc(a.title)}">${ICON_PROC}<span>See the process</span></button>` : ''}
-      </div>
-      <figcaption><i>${esc(a.title)}</i><span>${esc(a.year || '')}</span></figcaption>
-      <span class="medium">${esc(a.medium || '')}</span>
-    </figure>`;
-  }).join('');
-  document.querySelectorAll('#gallery .card img').forEach(noteShape);
 }
 
 function renderProducts() {
@@ -202,7 +150,7 @@ function renderSite() {
 }
 
 // ---------- sheets ----------
-const sheets = { art: $('#lightbox'), process: $('#process'), shop: $('#product') };
+const sheets = { shop: $('#product') };
 function showSheet(el) {
   for (const k in sheets) if (sheets[k] !== el && !sheets[k].hidden) hideSheet(sheets[k], true);
   if (!el.hidden) return;
@@ -216,41 +164,6 @@ function hideSheet(el, instant) {
   el.classList.remove('show');
   const done = () => { el.hidden = true; if (!Object.values(sheets).some(s => !s.hidden)) document.body.classList.remove('locked'); };
   if (instant || reduced) done(); else setTimeout(done, 380);
-}
-
-function openArt(a) {
-  $('#lb-img').src = safe(a.image); $('#lb-img').alt = a.alt || a.title;
-  $('#lb-title').textContent = a.title;
-  $('#lb-meta').innerHTML = meta(a);
-  const ig = safe(a.instagram);
-  $('#lb-actions').innerHTML = (a.process.length ? `<button class="btn btn-solid" data-proc="${esc(a.slug)}">${ICON_PROC} See the process</button>` : '') +
-    (ig && ig.startsWith('https://') ? `<a class="btn btn-ghost" href="${esc(ig)}" rel="noopener">View on Instagram</a>` : '');
-  showSheet(sheets.art);
-}
-
-function openProcess(a) {
-  $('#pr-title').textContent = a.title;
-  $('#pr-meta').innerHTML = meta(a);
-  $('#pr-story').textContent = a.story || '';
-  $('#pr-story').hidden = !a.story;
-  const steps = [...a.process.map(p => ({ ...p, final: false })), { image: a.image, caption: 'Finished', final: true, alt: a.alt }];
-  $('#pr-steps').innerHTML = steps.map((s, i) => `<figure class="step${s.final ? ' final' : ''}" id="step-${i}">
-      <img src="${esc(safe(s.image))}" alt="${esc(s.alt || (s.caption ? s.caption + ' for ' + a.title : 'Process image for ' + a.title))}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
-      <figcaption><i>${esc(s.caption || (s.final ? 'Finished' : 'Process'))}</i>${s.note ? `<span>${esc(s.note)}</span>` : ''}</figcaption>
-    </figure>`).join('');
-  $('#pr-index').innerHTML = steps.map((s, i) => `<li><a href="#step-${i}" data-step="${i}">${esc(s.caption || (s.final ? 'Finished' : 'Step ' + (i + 1)))}</a></li>`).join('');
-  showSheet(sheets.process);
-  watchSteps();
-}
-let stepObs;
-function watchSteps() {
-  if (stepObs) stepObs.disconnect();
-  stepObs = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) {
-      for (const l of document.querySelectorAll('#pr-index a')) l.classList.toggle('on', l.dataset.step === e.target.id.slice(5));
-    }
-  }, { root: sheets.process, rootMargin: '-40% 0px -55% 0px' });
-  for (const s of document.querySelectorAll('#pr-steps .step')) stepObs.observe(s);
 }
 
 function openProduct(p) {
@@ -362,8 +275,6 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const find = (list, s) => list.find(x => x.slug === s);
   let m;
-  if ((m = h.match(/^process-(.+)$/)) && (m = find(state.art, m[1])) && m.process.length) return openProcess(m);
-  if ((m = h.match(/^art-(.+)$/)) && (m = find(state.art, m[1]))) return openArt(m);
   if ((m = h.match(/^shop-(.+)$/)) && (m = find(state.products, m[1]))) return openProduct(m);
   for (const k in sheets) hideSheet(sheets[k]);
   if (state.opener && document.contains(state.opener)) { state.opener.focus({ preventScroll: true }); state.opener = null; }
@@ -376,28 +287,23 @@ function go(hash) {
 function closeSheets() {
   if (state.pushed) { state.pushed = false; history.back(); }
   else {
-    const h = location.hash.slice(1);
-    const sec = h.startsWith('shop-') ? 'shop' : 'work';
     for (const k in sheets) hideSheet(sheets[k]);
-    history.replaceState(null, '', '#' + sec);
+    history.replaceState(null, '', '#shop');
   }
 }
 addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
-  if (!/^(process|art|shop)-/.test(h)) state.pushed = false;
+  if (!/^shop-/.test(h)) state.pushed = false;
   route();
 });
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-proc],[data-art],[data-product],[data-download],[data-close],[data-home],.pr-index a');
+  const t = e.target.closest('[data-product],[data-download],[data-close],[data-home]');
   if (!t) return;
-  if (t.dataset.proc) { e.preventDefault(); go('process-' + t.dataset.proc); }
-  else if (t.dataset.art) { e.preventDefault(); go('art-' + t.dataset.art); }
-  else if (t.dataset.product) { e.preventDefault(); go('shop-' + t.dataset.product); }
+  if (t.dataset.product) { e.preventDefault(); go('shop-' + t.dataset.product); }
   else if (t.dataset.download) { e.preventDefault(); const p = state.products.find(x => x.slug === t.dataset.download); if (p) openPWYW(p); }
   else if (t.hasAttribute('data-close')) { e.preventDefault(); closeSheets(); }
   else if (t.hasAttribute('data-home')) { e.preventDefault(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); history.replaceState(null, '', location.pathname + location.search); }
-  else if (t.matches('.pr-index a')) { e.preventDefault(); const s = document.getElementById(t.getAttribute('href').slice(1)); if (s) s.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
@@ -424,7 +330,7 @@ const navLinks = [...document.querySelectorAll('.top nav a')];
 const secObs = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }, { rootMargin: '-45% 0px -50% 0px' });
-['work', 'shop', 'about'].forEach(id => secObs.observe(document.getElementById(id)));
+['shop', 'about'].forEach(id => secObs.observe(document.getElementById(id)));
 let revealObs = null;
 function reveals() {
   const els = document.querySelectorAll('.reveal:not(.in)');
@@ -435,17 +341,15 @@ function reveals() {
 
 // ---------- boot ----------
 (async () => {
-  const [site, art, products] = await Promise.all([
+  const [site, products] = await Promise.all([
     getJSON('content/site.json').catch(() => ({})),
-    getJSON('content/artworks.json').catch(() => []),
     getJSON('content/products.json').catch(() => []),
   ]);
   state.site = site || {};
-  state.art = normalizeArt(art);
   state.products = normalizeProducts(products);
-  renderSite(); renderWall(); renderGallery(); renderProducts();
+  renderSite(); renderProducts();
   reveals();
-  if (/^(process|art|shop)-/.test(location.hash.slice(1))) route();
+  if (/^shop-/.test(location.hash.slice(1))) route();
   else if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 })();
 }
