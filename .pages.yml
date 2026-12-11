@@ -6,33 +6,6 @@ media:
   extensions: [jpg, jpeg, png, webp, gif, pdf]
 
 content:
-  - name: artworks
-    label: Paintings
-    type: file
-    path: content/artworks.json
-    format: json
-    list: true
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: slug, label: "Web address name (optional, e.g. tide-study)", type: string }
-      - { name: image, label: Painting image, type: image, required: true }
-      - { name: alt, label: "Describe the image (for screen readers)", type: string }
-      - { name: year, label: Year, type: number }
-      - { name: medium, label: Medium, type: string }
-      - { name: size, label: Size, type: string }
-      - { name: featured, label: "Feature on the front wall (pick up to 3)", type: boolean }
-      - { name: story, label: "Process story (shown on the process page)", type: text }
-      - { name: instagram, label: "Instagram post link (optional)", type: string }
-      - { name: hidden, label: Hide from the site, type: boolean }
-      - name: process
-        label: "Process images (leave empty for no process button)"
-        type: object
-        list: true
-        fields:
-          - { name: image, label: Image, type: image }
-          - { name: caption, label: "Caption (e.g. Thumbnail sketch)", type: string }
-          - { name: note, label: "Short note (optional)", type: string }
-
   - name: products
     label: Shop
     type: file
