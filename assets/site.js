@@ -131,7 +131,7 @@ function renderProducts() {
       ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ''}
       <p>${esc(p.details || '')}</p>
       <div class="row">
-        <button class="btn btn-solid" data-download="${esc(p.slug)}">Download free</button>
+        <button class="btn btn-solid" data-download="${esc(p.slug)}">Download</button>
         <button class="btn btn-ghost" data-product="${esc(p.slug)}">Preview</button>
       </div>
     </article>`;

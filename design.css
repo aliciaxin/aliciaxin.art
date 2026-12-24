@@ -28,7 +28,7 @@
   --day-soft-ink:      #6b665f;  /* captions, dates, small notes */
   --day-line:          #e6e2da;  /* thin dividing lines */
   --day-accent:        #2a44c4;  /* link hover, focus rings, little dots */
-  --day-button:        #1f1d1b;  /* "Download free" and other solid buttons */
+  --day-button:        #1f1d1b;  /* "Download" and other solid buttons */
   --day-button-text:   #fbfaf7;  /* words on solid buttons */
 
   /* ---------- 1b. COLOURS · night ------------------------------- */
@@ -39,7 +39,7 @@
   --night-soft-ink:    #a7a198;  /* captions, dates, small notes */
   --night-line:        #2d2b28;  /* thin dividing lines */
   --night-accent:      #9fb0ff;  /* link hover, focus rings, little dots */
-  --night-button:      #f1eee9;  /* "Download free" and other solid buttons */
+  --night-button:      #f1eee9;  /* "Download" and other solid buttons */
   --night-button-text: #151413;  /* words on solid buttons */
 
   /* Night version: "light dark" follows each visitor's device,
