@@ -55,7 +55,7 @@ On a computer, the "See the process" button appears when someone hovers over the
 4. Upload the PDF under **The PDF people download**, and the images under **Preview pages**. The first two previews are used for the shop card.
 5. Save. To take a product down without deleting it, tick **Hide from the shop**.
 
-Keep PDF files under about 25 MB so they download quickly on phones. The sample PDFs have a faint "sample file" mark so you can't mistake them for finished products. Replace them with your own and then delete the samples.
+Keep PDF files under about 25 MB so they download quickly on phones.
 
 ## Connecting your payment account (pay what you wish)
 

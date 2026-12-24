@@ -1,49 +1,72 @@
 [
   {
-    "title": "2027 Calendar",
+    "title": "2027 Cake Calendar",
     "slug": "calendar-2027",
     "kind": "Calendar",
-    "details": "13 pages · US Letter · print at home",
-    "description": "A year of small paintings, one for every month, with roomy date boxes for birthdays and plans. Print it on heavy matte paper and clip it to the wall.",
+    "details": "25 pages · prints on US Letter · double-sided",
+    "description": "Twelve months, twelve hand-drawn cakes, from a daisy-topped February to a blood orange December. Print it double-sided on heavy matte paper, choosing “flip on long edge” and “fit to page”, then bind it along the top. The cake pages look upside down in the file on purpose, so each cake hangs the right way up above its month.",
     "file": "downloads/aliciaxin-calendar-2027.pdf",
     "previews": [
       "media/products/calendar-2027-p1.jpg",
-      "media/products/calendar-2027-p2.jpg",
-      "media/products/calendar-2027-p5.jpg",
-      "media/products/calendar-2027-p8.jpg"
+      "media/products/calendar-2027-p16.jpg",
+      "media/products/calendar-2027-p6.jpg",
+      "media/products/calendar-2027-p7.jpg",
+      "media/products/calendar-2027-p10.jpg",
+      "media/products/calendar-2027-p24.jpg"
     ],
     "suggested": "$5",
     "hidden": false
   },
   {
-    "title": "Garden Coloring Pages",
-    "slug": "coloring-garden",
+    "title": "Baking Season",
+    "slug": "coloring-baking-season",
     "kind": "Coloring pages",
-    "details": "5 pages · US Letter · line art",
-    "description": "Flowers, ferns, persimmons and tide pools drawn as clean outlines, ready for pencils, markers or watercolor. Made for slow evenings and small hands alike.",
-    "file": "downloads/aliciaxin-coloring-garden.pdf",
+    "details": "1 page · landscape · prints on US Letter",
+    "description": "Glazed cakes, a slice of berry pie and a very tall cupcake, with a whisk and rolling pin to hand. Choose “fit to page” when you print, on heavier paper if you're using markers or watercolor.",
+    "file": "downloads/aliciaxin-coloring-baking-season.pdf",
     "previews": [
-      "media/products/coloring-garden-p1.jpg",
-      "media/products/coloring-garden-p2.jpg",
-      "media/products/coloring-garden-p3.jpg",
-      "media/products/coloring-garden-p4.jpg"
+      "media/products/coloring-baking-season.jpg"
     ],
     "suggested": "$3",
     "hidden": false
   },
   {
-    "title": "Art Print Set No. 1",
-    "slug": "prints-set-1",
-    "kind": "Art prints",
-    "details": "3 prints · 8 × 10 in · high resolution",
-    "description": "Persimmons at Dusk, Tide Study and Plum Branch, sized to drop straight into a standard 8 × 10 frame.",
-    "file": "downloads/aliciaxin-art-prints-set-1.pdf",
+    "title": "Cookies!",
+    "slug": "coloring-cookies",
+    "kind": "Coloring pages",
+    "details": "1 page · landscape · prints on US Letter",
+    "description": "A whole cookie plate to color in: stars, moons, peaches, madeleines, checkerboards and a cherry on a scalloped edge. Choose “fit to page” when you print, on heavier paper if you're using markers or watercolor.",
+    "file": "downloads/aliciaxin-coloring-cookies.pdf",
     "previews": [
-      "media/products/prints-set-1-p1.jpg",
-      "media/products/prints-set-1-p2.jpg",
-      "media/products/prints-set-1-p3.jpg"
+      "media/products/coloring-cookies.jpg"
     ],
-    "suggested": "$5",
+    "suggested": "$3",
+    "hidden": false
+  },
+  {
+    "title": "Teacups",
+    "slug": "coloring-teacups",
+    "kind": "Coloring pages",
+    "details": "1 page · portrait · prints on US Letter",
+    "description": "Nine teacups, each with its own saucer and something to go with it, from citrus and apples to blossoms. Choose “fit to page” when you print, on heavier paper if you're using markers or watercolor.",
+    "file": "downloads/aliciaxin-coloring-teacups.pdf",
+    "previews": [
+      "media/products/coloring-teacups.jpg"
+    ],
+    "suggested": "$3",
+    "hidden": false
+  },
+  {
+    "title": "Cocktail Connoisseur",
+    "slug": "coloring-cocktails",
+    "kind": "Coloring pages",
+    "details": "1 page · landscape · prints on US Letter",
+    "description": "Six drinks and all their garnishes: cherries, olives, citrus wheels, star anise and a maple leaf. Choose “fit to page” when you print, on heavier paper if you're using markers or watercolor.",
+    "file": "downloads/aliciaxin-coloring-cocktails.pdf",
+    "previews": [
+      "media/products/coloring-cocktails.jpg"
+    ],
+    "suggested": "$3",
     "hidden": false
   }
 ]

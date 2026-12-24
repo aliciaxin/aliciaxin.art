@@ -144,6 +144,7 @@ function renderSite() {
   if (ig) $('#ig-link').href = ig; else $('#ig-link').hidden = true;
   $('#ig-handle').textContent = s.instagramHandle ? s.instagramHandle : '';
   if (s.email) { $('#mail-link').textContent = s.email; $('#mail-link').href = 'mailto:' + s.email; } else $('#mail-link').hidden = true;
+  if (s.email) { $('#license-mail').textContent = s.email; $('#license-mail').href = 'mailto:' + s.email; } else $('#license-mail').hidden = true;
   const photo = safe(s.aboutPhoto);
   if (photo) { $('#about-img').src = photo; $('#about-img').alt = s.aboutPhotoAlt || ''; } else $('.about-art').hidden = true;
   $('#year').textContent = new Date().getFullYear();
