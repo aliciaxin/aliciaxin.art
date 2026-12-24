@@ -2,8 +2,8 @@
    MY DESIGN · aliciaxin.art
    ---------------------------------------------------------------------
    Every visual choice on the site lives in this one file: colours,
-   fonts, sizes, spacing, corners, frames, gallery layout and the
-   pay-what-you-wish pop-up. Your words, paintings and products live
+   fonts, sizes, spacing, corners, frames and the
+   pay-what-you-wish pop-up. Your words, photo and products live
    in the content/ folder and are never touched by this file.
 
    Two ways to change it:
@@ -47,34 +47,30 @@
   color-scheme: light dark;
 
   /* ---------- 2. TYPE ------------------------------------------- */
-  --font-titles: "Instrument Serif", Georgia, serif;  /* your name, headings, painting titles */
+  --font-titles: "Instrument Serif", Georgia, serif;  /* your name, headings, product titles */
   --font-text:   "Instrument Sans", system-ui, sans-serif;  /* everything people read */
   --title-weight:     400;      /* 300 light · 400 regular · 600 bold */
   --title-case:       none;     /* none · uppercase */
   --title-spacing:    -0.02em;  /* space between letters in headings */
   --title-size:       1;        /* heading size: 0.7 small … 1.3 huge */
   --text-size:        16.5px;   /* body text size */
-  --label-style:      italic;   /* painting titles & little labels: italic · normal */
+  --label-style:      italic;   /* tagline & little labels: italic · normal */
 
   /* ---------- 3. SPACE ------------------------------------------ */
   --space:            1;        /* breathing room: 0.7 snug … 1.5 airy */
   --page-width:       1360px;   /* widest the page gets on big screens */
 
   /* ---------- 4. CORNERS, FRAMES & SHADOWS ---------------------- */
-  --corner-art:       0px;      /* paintings */
+  --corner-art:       0px;      /* your About photo */
   --corner-card:      6px;      /* shop cards, preview boxes */
   --corner-button:    99px;     /* buttons (99px = fully round pill) */
   --corner-popup:     18px;     /* the pay-what-you-wish pop-up */
-  --frame-mat:        0px;      /* paper mat around each painting (try 14px) */
+  --frame-mat:        0px;      /* paper mat around your About photo (try 14px) */
   --frame-mat-color:  #ffffff;  /* colour of that mat */
-  --frame-line:       0px;      /* thin outline around each painting (try 1px) */
+  --frame-line:       0px;      /* thin outline around your About photo (try 1px) */
   --shadow:           1;        /* 0 flat · 1 soft · 2 deep */
 
-  /* ---------- 5. GALLERY ---------------------------------------- */
-  --gallery-layout:   masonry;  /* masonry · grid · rows · single */
-  --gallery-columns:  3;        /* 2, 3 or 4 (for masonry and grid) */
-
-  /* ---------- 6. PAY-WHAT-YOU-WISH POP-UP ----------------------- */
+  /* ---------- 5. PAY-WHAT-YOU-WISH POP-UP ----------------------- */
   --popup-style:      card;     /* card · sheet · side · postcard */
   --popup-motion:     gentle;   /* gentle · lively · still */
   --popup-dim:        0.42;     /* how dark the page behind gets: 0 … 0.8 */

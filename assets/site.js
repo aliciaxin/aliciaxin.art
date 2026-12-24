@@ -11,9 +11,8 @@ addEventListener('pointerdown', () => { kbd = false; }, true);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- design: design.css holds every visual choice; a few of them are words
-// (gallery layout, pop-up style) that we copy onto <html> so the stylesheet can use them ----------
+// (such as the pop-up style) that we copy onto <html> so the stylesheet can use them ----------
 const DESIGN_WORDS = {
-  'gallery-layout': ['gallery', ['masonry', 'grid', 'rows', 'single'], 'masonry'],
   'popup-style': ['popup', ['card', 'sheet', 'side', 'postcard'], 'card'],
   'popup-motion': ['popupMotion', ['gentle', 'lively', 'still'], 'gentle'],
   'popup-picture': ['popupPicture', ['show', 'hide'], 'show'],

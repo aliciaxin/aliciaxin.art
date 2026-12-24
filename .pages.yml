@@ -60,7 +60,7 @@ content:
           - { name: provider, label: "Name shown to visitors (Stripe, Ko-fi, PayPal)", type: string }
           - { name: buttonLabel, label: Button text, type: string }
 
-  # The whole look of the site (colours, fonts, spacing, gallery layout, pop-up).
+  # The whole look of the site (colours, fonts, spacing, pop-up).
   # Paste a look from the Design Playground here and press Save.
   - name: design
     label: My design (the look of the site)
