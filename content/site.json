@@ -1,17 +1,17 @@
 {
   "name": "Alicia Xin",
-  "tagline": "A free printable cake calendar and hand-drawn coloring pages. Download free, pay what you wish.",
-  "about": "I'm Alicia, a painter working mostly in watercolor and gouache. I paint small things I see every day: fruit on the counter, the shoreline, flowers after dark. Everything in the shop is free to download. If something brings you a little joy and you'd like to support more of it, you can chip in whatever feels right.",
+  "tagline": "All of my free printables! If you'd like to support me, feel free to pay what you wish. I will likely use the money to bake something yummy or buy something yummy :)",
+  "about": "I'm currently an economics student at Amherst College, working in investment banking after college. I've been improving my art since middle school, and I mainly love to draw food at the moment.",
   "aboutPhoto": "media/art/fern-light.jpg",
   "instagram": "https://www.instagram.com/",
-  "instagramHandle": "",
+  "instagramHandle": "aliciaxin.art",
   "email": "aliciaxin1@gmail.com",
   "payment": {
     "url": "",
     "provider": "Stripe",
     "buttonLabel": "Pay what you wish"
   },
-  "license": "Downloads are free for personal use only. Please don't resell, redistribute or use them commercially. For commercial licensing, contact me:",
+  "license": "Downloads are free for personal use only. Please don't resell, redistribute or use them commercially. For commercial licensing, please contact me:",
   "licenseShort": "For personal use only. All rights reserved.",
-  "aboutPhotoAlt": "Fern Light, a watercolor of pale green fern fronds"
+  "aboutPhotoAlt": ""
 }
