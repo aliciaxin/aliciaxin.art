@@ -11,6 +11,7 @@
     "provider": "Stripe",
     "buttonLabel": "Pay what you wish"
   },
-  "license": "Downloads are for personal use. Please don't resell or redistribute them.",
+  "license": "Downloads are free for personal use only. Please don't resell, redistribute or use them commercially. For commercial licensing, contact me:",
+  "licenseShort": "For personal use only. All rights reserved.",
   "aboutPhotoAlt": "Fern Light, a watercolor of pale green fern fronds"
 }

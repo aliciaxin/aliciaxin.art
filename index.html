@@ -61,8 +61,8 @@
 </main>
 
 <footer class="foot">
-  <p>© <span id="year">2026</span> Alicia Xin. All artwork is the artist's own.</p>
-  <p class="muted" data-bind="license"></p>
+  <p>© <span id="year">2026</span> Alicia Xin. All rights reserved.</p>
+  <p class="muted"><span data-bind="license"></span> <a class="text-link" id="license-mail" href="mailto:hello@aliciaxin.art"></a></p>
 </footer>
 
 <!-- Product view -->
@@ -83,7 +83,7 @@
       <p id="pd-desc"></p>
       <p id="pd-details" class="muted"></p>
       <button class="btn btn-solid" id="pd-download">Download free</button>
-      <p class="fine">Previews are watermarked. Your download is the clean, full-resolution file.</p>
+      <p class="fine">Previews are watermarked. Your download is the clean, full-resolution file. <span data-bind="licenseShort">For personal use only. All rights reserved.</span></p>
     </div>
   </div>
 </div>
@@ -101,6 +101,7 @@
         <button class="btn btn-ghost" id="pw-free">No thanks, just download</button>
       </div>
       <p class="fine" id="pw-fine">Payments are handled securely by Stripe in a new tab. Your download starts either way.</p>
+      <p class="fine pw-license" data-bind="licenseShort">For personal use only. All rights reserved.</p>
     </div>
     <div class="pw-done" id="pw-done" hidden tabindex="-1">
       <h2 id="pw-done-title">Your download is on its way</h2>
