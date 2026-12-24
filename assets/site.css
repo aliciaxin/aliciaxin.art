@@ -143,7 +143,8 @@ button{font:inherit;color:inherit}
 .prod .kind{font:var(--lbl) 400 16px/1 var(--serif);color:var(--muted)}
 .prod h3{font-size:calc(clamp(26px,2.6vw,32px) * (.6 + var(--ts) * .4))}
 .prod p{margin:0;color:var(--muted);font-size:14.5px}
-.prod .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.prod .blurb{color:var(--ink);font-size:15.5px;line-height:1.5}
+.prod .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
 .tag{display:inline-block;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:var(--r-btn);color:var(--muted)}
 
 /* buttons */
