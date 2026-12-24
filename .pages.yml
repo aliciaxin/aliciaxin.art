@@ -20,8 +20,9 @@ content:
         type: select
         options:
           values: [Calendar, Coloring pages, Art prints, Stickers, Planner, Other]
+      - { name: blurb, label: "Shop card description (shown before people press Preview)", type: text }
       - { name: details, label: "Short details (e.g. 13 pages · US Letter)", type: string }
-      - { name: description, label: Description, type: text }
+      - { name: description, label: "Preview page description", type: text }
       - name: file
         label: The PDF people download
         type: file

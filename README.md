@@ -51,7 +51,7 @@ On a computer, the "See the process" button appears when someone hovers over the
 
 1. Export your product as a PDF (or a ZIP if it's several files).
 2. Make preview images: export or screenshot two to four pages as JPG or PNG. **You don't need to watermark them.** The site stamps "aliciaxin.art · preview" across every preview automatically.
-3. In Pages CMS, open **Shop**, press **Add an entry**, and fill in the title, kind, short details (like "12 pages · US Letter"), and a description.
+3. In Pages CMS, open **Shop**, press **Add an entry**, and fill in the title, kind, the shop card description (shown before people press Preview), short details (like "12 pages · US Letter"), and a description.
 4. Upload the PDF under **The PDF people download**, and the images under **Preview pages**. The first two previews are used for the shop card.
 5. Save. To take a product down without deleting it, tick **Hide from the shop**.
 

@@ -70,19 +70,22 @@ function watermark(src) {
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       const x = cv.getContext('2d');
       x.drawImage(img, 0, 0, w, h);
-      const fs = Math.max(14, Math.round(w / 20));
+      const fs = Math.max(20, Math.round(Math.max(w, h) / 13)); // same size on portrait and landscape pages
       x.save();
       x.translate(w / 2, h / 2); x.rotate(-Math.PI / 6);
       x.font = `italic ${fs}px ${titleFont()}`;
       x.textAlign = 'center'; x.textBaseline = 'middle';
-      const label = 'aliciaxin.art  ·  preview';
-      const tw = x.measureText(label).width + fs * 2.2, th = fs * 3.4;
+      if ('letterSpacing' in x) x.letterSpacing = `${(fs * .06).toFixed(1)}px`;
+      const label = 'aliciaxin.art';
+      const tw = x.measureText(label).width + fs * 3.2, th = fs * 4.2;
       const span = Math.hypot(w, h);
-      for (let yy = -span / 2, r = 0; yy < span / 2; yy += th, r++) {
-        for (let xx = -span / 2 + (r % 2) * tw / 2; xx < span / 2; xx += tw) {
-          x.lineWidth = Math.max(1, fs / 18);
-          x.strokeStyle = 'rgba(255,255,255,.55)'; x.strokeText(label, xx, yy);
-          x.fillStyle = 'rgba(40,36,32,.20)'; x.fillText(label, xx, yy);
+      const rows = Math.ceil(span / 2 / th), cols = Math.ceil(span / 2 / tw) + 1;
+      for (let r = -rows; r <= rows; r++) { // counted out from the middle, so one whole mark is always centred
+        for (let c = -cols; c <= cols; c++) {
+          const yy = r * th, xx = (c + (r % 2 ? .5 : 0)) * tw;
+          x.lineWidth = Math.max(1, fs / 30);
+          x.strokeStyle = 'rgba(255,255,255,.28)'; x.strokeText(label, xx, yy);
+          x.fillStyle = 'rgba(40,36,32,.10)'; x.fillText(label, xx, yy);
         }
       }
       x.restore();
@@ -126,6 +129,7 @@ function renderProducts() {
       </button>
       <span class="kind">${esc(p.kind || '')}</span>
       <h3>${esc(p.title)}</h3>
+      ${p.blurb ? `<p class="blurb">${esc(p.blurb)}</p>` : ''}
       <p>${esc(p.details || '')}</p>
       <div class="row">
         <button class="btn btn-solid" data-download="${esc(p.slug)}">Download free</button>
