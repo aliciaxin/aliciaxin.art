@@ -22,8 +22,8 @@
 :root {
 
   /* ---------- 1. COLOURS · daytime ------------------------------ */
-  --day-wall:          #fbfaf7;  /* the page behind everything */
-  --day-panel:         #f3f1ec;  /* shop background, quiet boxes */
+  --day-wall:          #fcf2d2;  /* the page behind everything */
+  --day-panel:         #fabba7;  /* shop background, quiet boxes */
   --day-ink:           #1f1d1b;  /* main text */
   --day-soft-ink:      #6b665f;  /* captions, dates, small notes */
   --day-line:          #e6e2da;  /* thin dividing lines */
