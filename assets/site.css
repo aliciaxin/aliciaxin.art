@@ -135,6 +135,7 @@ button{font:inherit;color:inherit}
 .prod .cover:hover{box-shadow:var(--lift);transform:translateY(-3px)}
 .prod .cover:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .prod .cover img{position:absolute;width:62%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);box-shadow:0 10px 30px -12px rgba(0,0,0,.35);transition:transform .6s var(--ease)}
+.prod .cover img:only-child{width:74%}
 .prod .cover img+img{transform:translate(-38%,-46%) rotate(3deg);z-index:-0}
 .prod .cover img:first-child{z-index:1}
 .prod .cover:hover img:first-child{transform:translate(-56%,-52%) rotate(-4deg)}
@@ -330,3 +331,4 @@ button{font:inherit;color:inherit}
 /* shop-first: a short intro, then straight into the shop */
 .hero-simple{padding-bottom:calc(clamp(28px,4vw,48px) * var(--sp))}
 .hero-simple .lede{max-width:34ch}
+.pager-nav[hidden]{display:none}
