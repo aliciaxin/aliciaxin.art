@@ -160,7 +160,7 @@ button{font:inherit;color:inherit}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:calc(clamp(28px,6vw,96px) * var(--sp));align-items:center}
 .about-art{margin:0}
-.about-art img{width:100%;box-shadow:var(--shadow-sm);border-radius:var(--r-art)}
+.about-art img{width:100%;max-width:400px;box-shadow:var(--shadow-sm);border-radius:var(--r-art)}
 .about-text h2{font-size:calc(clamp(40px,5.5vw,64px) * var(--ts));letter-spacing:calc(var(--track) + .02em);margin-bottom:20px}
 .about-text p{font-size:18px;max-width:58ch}
 .about-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
