@@ -26,6 +26,9 @@ function applyDesign() {
     root.dataset[key] = allowed.includes(v) ? v : fallback;
   }
   if (parseFloat(cssVar('frame-mat')) > 0) root.dataset.mat = ''; else delete root.dataset.mat;
+  // the phone's browser bar matches the page background
+  const bar = $('meta[name="theme-color"]');
+  if (bar) bar.content = getComputedStyle(document.body).backgroundColor;
 }
 applyDesign();
 window.siteDesign = { apply: applyDesign };
