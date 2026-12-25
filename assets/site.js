@@ -244,10 +244,10 @@ function closePWYW() {
 }
 async function finish(paid) {
   $('#pw-ask').hidden = true; $('#pw-done').hidden = false;
-  $('#pw-done-title').textContent = paid ? 'Thank you, truly' : 'Your download is on its way';
+  $('#pw-done-title').textContent = paid ? 'Thank you!' : 'Your download is on its way';
   $('#pw-done-text').textContent = paid
-    ? 'Your support means I get to keep painting. Your file is downloading now; finish your payment in the other tab whenever you are ready.'
-    : 'Enjoy it. Print it, color it, pin it up. Thanks for stopping by.';
+    ? 'Your file is downloading now; finish your payment in the other tab whenever you are ready.'
+    : 'I appreciate your support!';
   $('#pw-done').focus({ preventScroll: true });
   await doDownload();
 }
