@@ -56,8 +56,8 @@ content:
         label: Pay what you wish
         type: object
         fields:
-          - { name: url, label: "Payment link (Stripe Payment Link, Ko-fi or PayPal.me, starts with https://)", type: string }
-          - { name: provider, label: "Name shown to visitors (Stripe, Ko-fi, PayPal)", type: string }
+          - { name: url, label: "Payment link (Venmo profile, Stripe Payment Link, Ko-fi or PayPal.me, starts with https://)", type: string }
+          - { name: provider, label: "Name shown to visitors (Venmo, Stripe, Ko-fi, PayPal)", type: string }
           - { name: buttonLabel, label: Button text, type: string }
 
   # The whole look of the site (colours, fonts, spacing, pop-up).

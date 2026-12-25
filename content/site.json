@@ -7,8 +7,8 @@
   "instagramHandle": "aliciaxin.art",
   "email": "aliciaxin1@gmail.com",
   "payment": {
-    "url": "",
-    "provider": "Stripe",
+    "url": "https://venmo.com/u/Alicia-Xin-Art",
+    "provider": "Venmo (@Alicia-Xin-Art)",
     "buttonLabel": "Pay what you wish"
   },
   "license": "Downloads are free for personal use only. Please don't resell, redistribute or use them commercially. For commercial licensing, please contact me:",

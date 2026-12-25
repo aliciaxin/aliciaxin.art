@@ -33,9 +33,13 @@ Your site is a plain static website: no build step, no server, no database. The 
 
 Keep PDF files under about 25 MB so they download quickly on phones.
 
-## Connecting your payment account (pay what you wish)
+## Your payment link (pay what you wish)
 
-I recommend a **Stripe Payment Link with "Customer chooses price"**. It costs nothing until someone pays, takes standard card fees only, supports Apple Pay and Google Pay, and lets people type any amount.
+The "Pay what you wish" button opens your Venmo business profile, `https://venmo.com/u/Alicia-Xin-Art`. If your Venmo username changes, update it in Pages CMS under **About & settings**, then **Pay what you wish** (both **Payment link** and **Name shown to visitors**).
+
+### Taking cards instead
+
+Venmo needs visitors to have a Venmo account. If you'd rather take cards, use a **Stripe Payment Link with "Customer chooses price"**. It costs nothing until someone pays, takes standard card fees only, supports Apple Pay and Google Pay, and lets people type any amount.
 
 1. Make a Stripe account at stripe.com and finish the verification steps (bank account for payouts, ID).
 2. In the Stripe Dashboard, go to **Product catalog**, then **Add product**. Name it something like "Support Alicia's art".
@@ -45,7 +49,7 @@ I recommend a **Stripe Payment Link with "Customer chooses price"**. It costs no
 
 Prefer something else? Any https link works: a Ko-fi page (`https://ko-fi.com/yourname`, 0% platform fee on one-off tips) or PayPal.me (`https://paypal.me/yourname`). Paste it in the same field and change the provider name.
 
-Until a link is pasted, the pop-up still works. The "Pay what you wish" button just starts the download and says payments aren't switched on yet.
+If the link is ever left empty, the pop-up still works. The "Pay what you wish" button just starts the download and says payments aren't switched on yet.
 
 ## Instagram
 
