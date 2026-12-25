@@ -32,7 +32,9 @@
   --day-button-text:   #fbfaf7;  /* words on solid buttons */
 
   /* ---------- 1b. COLOURS · night ------------------------------- */
-  /* Used when a visitor's phone or computer is in dark mode.       */
+  /* Switched off right now, so everyone sees the daytime colours.
+     To use them for visitors in dark mode, change "light" to
+     "light dark" on the color-scheme line below.                   */
   --night-wall:        #151413;  /* the page behind everything */
   --night-panel:       #1d1c1a;  /* shop background, quiet boxes */
   --night-ink:         #f1eee9;  /* main text */
@@ -44,7 +46,7 @@
 
   /* Night version: "light dark" follows each visitor's device,
      "light" always shows daytime, "dark" always shows night.     */
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* ---------- 2. TYPE ------------------------------------------- */
   --font-titles: "Instrument Serif", Georgia, serif;  /* your name, headings, product titles */

@@ -9,17 +9,17 @@ LAYOUT  airy single column bands, a grid of printables, a sheet that slides up f
 /* The values come from design.css (your one settings file). This block only
    translates them into the short names used below, with safe fallbacks. */
 :root{
-  --bg:light-dark(var(--day-wall,#fbfaf7),var(--night-wall,#151413));
-  --bg2:light-dark(var(--day-panel,#f3f1ec),var(--night-panel,#1d1c1a));
-  --ink:light-dark(var(--day-ink,#1f1d1b),var(--night-ink,#f1eee9));
-  --muted:light-dark(var(--day-soft-ink,#6b665f),var(--night-soft-ink,#a7a198));
-  --line:light-dark(var(--day-line,#e6e2da),var(--night-line,#2d2b28));
-  --accent:light-dark(var(--day-accent,#2a44c4),var(--night-accent,#9fb0ff));
-  --solid:light-dark(var(--day-button,#1f1d1b),var(--night-button,#f1eee9));
-  --on-solid:light-dark(var(--day-button-text,#fbfaf7),var(--night-button-text,#151413));
+  --bg:var(--day-wall,#fbfaf7);
+  --bg2:var(--day-panel,#f3f1ec);
+  --ink:var(--day-ink,#1f1d1b);
+  --muted:var(--day-soft-ink,#6b665f);
+  --line:var(--day-line,#e6e2da);
+  --accent:var(--day-accent,#2a44c4);
+  --solid:var(--day-button,#1f1d1b);
+  --on-solid:var(--day-button-text,#fbfaf7);
   --sh:var(--shadow,1);
-  --shadow-sm:light-dark(0 1px 2px rgba(30,25,20,calc(.06 * var(--sh))),0 1px 2px rgba(0,0,0,calc(.4 * var(--sh))));
-  --lift:light-dark(0 18px 40px -18px rgba(30,25,20,calc(.35 * var(--sh))),0 18px 40px -18px rgba(0,0,0,calc(.8 * var(--sh))));
+  --shadow-sm:0 1px 2px rgba(30,25,20,calc(.06 * var(--sh)));
+  --lift:0 18px 40px -18px rgba(30,25,20,calc(.35 * var(--sh)));
   --serif:var(--font-titles,"Instrument Serif",ui-serif,Georgia,serif);
   --sans:var(--font-text,"Instrument Sans",ui-sans-serif,system-ui,sans-serif);
   --tw:var(--title-weight,400);
@@ -38,6 +38,21 @@ LAYOUT  airy single column bands, a grid of printables, a sheet that slides up f
   --fline:var(--frame-line,0px);
   --ease:cubic-bezier(.2,.7,.2,1);
   --pad:max(calc(5vw * var(--sp)),18px);
+}
+/* Night colours, for browsers that can switch. Older ones keep the daytime colours above. */
+@supports (color:light-dark(#fff,#000)){
+:root{
+  --bg:light-dark(var(--day-wall,#fbfaf7),var(--night-wall,#151413));
+  --bg2:light-dark(var(--day-panel,#f3f1ec),var(--night-panel,#1d1c1a));
+  --ink:light-dark(var(--day-ink,#1f1d1b),var(--night-ink,#f1eee9));
+  --muted:light-dark(var(--day-soft-ink,#6b665f),var(--night-soft-ink,#a7a198));
+  --line:light-dark(var(--day-line,#e6e2da),var(--night-line,#2d2b28));
+  --accent:light-dark(var(--day-accent,#2a44c4),var(--night-accent,#9fb0ff));
+  --solid:light-dark(var(--day-button,#1f1d1b),var(--night-button,#f1eee9));
+  --on-solid:light-dark(var(--day-button-text,#fbfaf7),var(--night-button-text,#151413));
+  --shadow-sm:light-dark(0 1px 2px rgba(30,25,20,calc(.06 * var(--sh))),0 1px 2px rgba(0,0,0,calc(.4 * var(--sh))));
+  --lift:light-dark(0 18px 40px -18px rgba(30,25,20,calc(.35 * var(--sh))),0 18px 40px -18px rgba(0,0,0,calc(.8 * var(--sh))));
+}
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
