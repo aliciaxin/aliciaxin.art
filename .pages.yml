@@ -51,6 +51,7 @@ content:
       - { name: instagramHandle, label: "Instagram handle (e.g. @aliciaxin.art)", type: string }
       - { name: email, label: Contact email, type: string }
       - { name: license, label: Footer note about downloads, type: string }
+      - { name: aiNote, label: "Note on AI (under the Instagram button; leave empty to hide it)", type: text }
       - { name: licenseShort, label: Short license note beside download buttons, type: string }
       - name: payment
         label: Pay what you wish

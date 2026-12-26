@@ -7,7 +7,7 @@ Your site is a plain static website: no build step, no server, no database. The 
 | What | Where it lives |
 | --- | --- |
 | Shop products | `content/products.json`, PDFs in `downloads/`, preview pages in `media/products/` |
-| Name, tagline, About text and photo, Instagram, email, license notes, payment link | `content/site.json`, photo in `media/about/` |
+| Name, tagline, About text and photo, Instagram, email, license notes, Note on AI, payment link | `content/site.json`, photo in `media/about/` |
 | The editor's setup | `.pages.yml` |
 | The look: colours, fonts, spacing, layout, pop-up | `design.css` (one file, every line explained; editable in Pages CMS as **My design**) |
 | How the pages work | `index.html`, `assets/site.css`, `assets/site.js` (you never need to touch these) |
@@ -59,7 +59,7 @@ Instagram no longer lets personal sites pull in a feed for free. The old open AP
 
 If you'd later like a live feed anyway, Behold (behold.so) has a free plan that works with a Creator account. It's a small add-on and I can wire it in.
 
-## Changing your About text, tagline or email
+## Changing your About text, tagline, email or Note on AI
 
 Open **About & settings** in Pages CMS, edit, and save.
 

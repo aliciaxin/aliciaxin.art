@@ -153,6 +153,7 @@ function renderSite() {
   if (s.email) { $('#license-mail').textContent = s.email; $('#license-mail').href = 'mailto:' + s.email; } else $('#license-mail').hidden = true;
   const photo = safe(s.aboutPhoto);
   if (photo) { $('#about-img').src = photo; $('#about-img').alt = s.aboutPhotoAlt || ''; } else $('.about-art').hidden = true;
+  if (s.aiNote === '') $('#ai-note').hidden = true; // emptied in the editor
   $('#year').textContent = new Date().getFullYear();
 }
 
