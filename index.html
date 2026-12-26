@@ -64,6 +64,16 @@
   <p class="muted"><span data-bind="license"></span> <a class="text-link" id="license-mail" href="mailto:aliciaxin1@gmail.com"></a></p>
 </footer>
 
+<!-- Note on AI: small pop-up in the bottom corner -->
+<aside class="ai-note" id="ai-note" aria-label="Note on AI">
+  <button class="ai-note-btn" id="ai-note-btn" aria-expanded="false" aria-controls="ai-note-panel">Note on AI</button>
+  <div class="ai-note-panel" id="ai-note-panel" hidden>
+    <button class="close" id="ai-note-close" aria-label="Close">×</button>
+    <h2>Note on AI</h2>
+    <p data-bind="aiNote">I do not use AI for any of the art seen here or on my Instagram @aliciaxin.art. I also wrote the content of this website, though the code behind the website allowing the payments and free domain to work was made using Claude.</p>
+  </div>
+</aside>
+
 <!-- Product view -->
 <div class="sheet product" id="product" role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden>
   <div class="sheet-bar"><button class="back" data-close>← Back to the shop</button></div>
