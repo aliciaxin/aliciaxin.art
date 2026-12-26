@@ -153,7 +153,7 @@ function renderSite() {
   if (s.email) { $('#license-mail').textContent = s.email; $('#license-mail').href = 'mailto:' + s.email; } else $('#license-mail').hidden = true;
   const photo = safe(s.aboutPhoto);
   if (photo) { $('#about-img').src = photo; $('#about-img').alt = s.aboutPhotoAlt || ''; } else $('.about-art').hidden = true;
-  if (s.aiNote === '') aiBox.hidden = true; // emptied in the editor
+  if (s.aiNote === '') $('#ai-note').hidden = true; // emptied in the editor
   $('#year').textContent = new Date().getFullYear();
 }
 
@@ -278,16 +278,6 @@ $('#pw-free').addEventListener('click', () => finish(false));
 $('#pw-again').addEventListener('click', () => doDownload());
 pw.addEventListener('click', e => { if (e.target === pw || e.target.closest('[data-pw-close]')) closePWYW(); });
 
-// ---------- note on AI: a small pop-up in the bottom corner ----------
-const aiBox = $('#ai-note'), aiBtn = $('#ai-note-btn'), aiPanel = $('#ai-note-panel');
-function toggleAiNote(open) {
-  aiPanel.hidden = !open;
-  aiBtn.setAttribute('aria-expanded', String(open));
-}
-aiBtn.addEventListener('click', () => toggleAiNote(aiPanel.hidden));
-$('#ai-note-close').addEventListener('click', () => { toggleAiNote(false); aiBtn.focus({ preventScroll: true }); });
-document.addEventListener('click', e => { if (!aiPanel.hidden && !aiBox.contains(e.target)) toggleAiNote(false); });
-
 // ---------- routing (plain #names only) ----------
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -326,8 +316,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!pw.hidden) return closePWYW();
-  if (Object.values(sheets).some(s => !s.hidden)) return closeSheets();
-  if (!aiPanel.hidden) { toggleAiNote(false); aiBtn.focus({ preventScroll: true }); }
+  if (Object.values(sheets).some(s => !s.hidden)) closeSheets();
 });
 // keep Tab inside whichever overlay is open
 document.addEventListener('keydown', e => {
