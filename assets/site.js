@@ -42,8 +42,8 @@ if (inClaude) {
   claudeWait = window.claude.use('downloads').then(d => { claudeDownloads = d; return d; }).catch(() => null);
 }
 
-// Safari on iPhone and iPad can show a blank tab instead of a PDF, so there the page fetches the file
-// itself and hands it to the share sheet (Save to Files, Print). iPads can call themselves a Mac, hence the touch check.
+// iPhone and iPad save files quietly (or ask first), so there we also offer a plain link to the PDF.
+// iPads can call themselves a Mac, hence the touch check.
 const onIOS = !inClaude && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 
 async function startDownload(p) {
@@ -243,7 +243,6 @@ function openPWYW(p) {
   setTimeout(() => { if (kbd) $('#pw-free').focus({ preventScroll: true }); else { $('.modal', pw).tabIndex = -1; $('.modal', pw).focus({ preventScroll: true }); } }, 80);
 }
 function closePWYW() {
-  shareJob?.abort(); shareJob = null;
   pw.classList.remove('show');
   setTimeout(() => { pw.hidden = true; }, reduced ? 0 : 300);
   if (pwOpener && pwOpener.focus) pwOpener.focus({ preventScroll: true });
@@ -255,71 +254,17 @@ async function finish(paid) {
     ? 'Your file is downloading now; finish your payment in the other tab whenever you are ready.'
     : 'I appreciate your support!';
   const paying = paid && !!$('#pw-pay').dataset.ready;
-  if (onIOS && paying) $('#pw-done-text').textContent = 'Your PDF will be here when you come back from the payment page.';
+  if (onIOS) {
+    $('#pw-open').href = safe(pwProduct.file); $('#pw-open').hidden = false;
+    $('#pw-ios').hidden = false;
+    $('#pw-again').textContent = paying ? 'Download' : 'Download again';
+    if (paying) $('#pw-done-text').textContent = 'Your PDF is ready whenever you come back from the payment page.';
+  }
   $('#pw-done').focus({ preventScroll: true });
-  if (onIOS) { $('#pw-note').hidden = true; await prepareShare(); return; }
+  // On iOS the payment tab covers Safari's download prompt, so wait for a tap instead.
+  if (onIOS && paying) { $('#pw-note').hidden = true; return; }
   await doDownload();
 }
-
-// ---------- iPhone and iPad: fetch the PDF here, then open the share sheet on a tap ----------
-let shareFile = null, shareJob = null;
-const canShareFiles = () => {
-  try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] }); }
-  catch { return false; }
-};
-function iosView(mode, hint) {
-  const sharing = mode === 'share';
-  $('#pw-save').hidden = !sharing;
-  $('#pw-open').hidden = sharing; $('#pw-again').hidden = sharing;
-  $('#pw-again').textContent = 'Download';
-  $('#pw-ios').hidden = false; $('#pw-ios').textContent = hint;
-}
-async function prepareShare() {
-  shareJob?.abort();
-  const job = shareJob = new AbortController();
-  const url = safe(pwProduct.file);
-  shareFile = null;
-  $('#pw-open').href = url;
-  if (!canShareFiles()) return iosView('links', 'Open the PDF, tap Share, then Save to Files to keep it.');
-  const btn = $('#pw-save');
-  iosView('share', 'When the button is ready, tap it, then choose Save to Files to keep the PDF, or Print.');
-  btn.disabled = true; btn.textContent = 'Getting your PDF…';
-  let timer;
-  const alive = () => { clearTimeout(timer); timer = setTimeout(() => job.abort(), 30000); };
-  try {
-    alive();
-    const res = await fetch(url, { signal: job.signal });
-    if (!res.ok || !res.body) throw new Error('fetch');
-    const total = +res.headers.get('content-length') || 0;
-    const reader = res.body.getReader(), parts = [];
-    let got = 0;
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      alive();
-      parts.push(value); got += value.length;
-      if (total && job === shareJob) btn.textContent = `Getting your PDF… ${Math.min(99, Math.floor(got / total * 100))}%`;
-    }
-    if (job !== shareJob) return;
-    shareFile = new File(parts, url.split('/').pop().split('?')[0] || 'download.pdf', { type: 'application/pdf' });
-    btn.textContent = 'Save or print the PDF';
-  } catch {
-    if (job !== shareJob) return;
-    btn.textContent = 'Try again';
-    $('#pw-ios').textContent = 'The PDF didn’t finish loading. Check your connection, then tap Try again.';
-  } finally {
-    clearTimeout(timer);
-    if (job === shareJob) btn.disabled = false;
-  }
-}
-$('#pw-save').addEventListener('click', async () => {
-  if (!shareFile) return prepareShare();
-  try { await navigator.share({ files: [shareFile] }); }
-  catch (e) {
-    if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return; // closed the sheet, or it is already open
-    iosView('links', 'Sharing didn’t work here. Try Download, then look in the Files app under Downloads.');
-  }
-});
 async function doDownload() {
   const note = $('#pw-note');
   note.hidden = true;
