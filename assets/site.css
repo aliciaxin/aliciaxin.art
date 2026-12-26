@@ -183,6 +183,7 @@ button{font:inherit;color:inherit}
 .pw-license{margin-top:4px}
 .pw-buttons{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .pw-buttons .btn{width:100%}
+.pw-buttons .btn[hidden]{display:none}
 .pw-note{background:var(--bg2);border-radius:calc(var(--r-card) * 1.5);padding:12px 14px;font-size:14px!important;text-align:left}
 .pw-done h2{font-style:var(--lbl)}
 

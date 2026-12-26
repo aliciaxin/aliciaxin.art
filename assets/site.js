@@ -42,6 +42,10 @@ if (inClaude) {
   claudeWait = window.claude.use('downloads').then(d => { claudeDownloads = d; return d; }).catch(() => null);
 }
 
+// iPhone and iPad save files quietly (or ask first), so there we also offer a plain link to the PDF.
+// iPads can call themselves a Mac, hence the touch check.
+const onIOS = !inClaude && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+
 async function startDownload(p) {
   const url = safe(p.file);
   if (!url) throw new Error('missing');
@@ -229,7 +233,7 @@ function openPWYW(p) {
   payBtn.textContent = pay.buttonLabel || 'Pay what you wish';
   if (url.startsWith('https://')) {
     payBtn.href = url; payBtn.dataset.ready = '1';
-    $('#pw-fine').textContent = `Payments are handled securely by ${pay.provider || 'our payment partner'} in a new tab. Your download starts either way.`;
+    $('#pw-fine').textContent = `Payments are handled securely by ${pay.provider || 'our payment partner'} in a new tab. ${onIOS ? 'The PDF is yours either way.' : 'Your download starts either way.'}`;
   } else {
     payBtn.href = '#'; payBtn.dataset.ready = '';
     $('#pw-fine').textContent = 'Your download starts either way.';
@@ -249,7 +253,16 @@ async function finish(paid) {
   $('#pw-done-text').textContent = paid
     ? 'Your file is downloading now; finish your payment in the other tab whenever you are ready.'
     : 'I appreciate your support!';
+  const paying = paid && !!$('#pw-pay').dataset.ready;
+  if (onIOS) {
+    $('#pw-open').href = safe(pwProduct.file); $('#pw-open').hidden = false;
+    $('#pw-ios').hidden = false;
+    $('#pw-again').textContent = paying ? 'Download' : 'Download again';
+    if (paying) $('#pw-done-text').textContent = 'Your PDF is ready whenever you come back from the payment page.';
+  }
   $('#pw-done').focus({ preventScroll: true });
+  // On iOS the payment tab covers Safari's download prompt, so wait for a tap instead.
+  if (onIOS && paying) { $('#pw-note').hidden = true; return; }
   await doDownload();
 }
 async function doDownload() {
